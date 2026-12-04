@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141225">
+  <title>Sinal Secreto</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="icon" href="data:,">
+  <script src="js/jogo.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <h1>Sinal <span>Secreto</span></h1>
+      <p>Decifre a sequência antes que acabem as tentativas.</p>
+    </header>
+
+    <div class="painel">
+      <section class="regras" aria-labelledby="titulo-regras">
+        <h2 id="titulo-regras">Como jogar</h2>
+        <ol>
+          <li>Monte uma sequência de quatro símbolos. Eles podem se repetir.</li>
+          <li>Envie a tentativa e use as pistas para ajustar a próxima sequência.</li>
+          <li>Acerte os quatro símbolos na ordem certa em até seis tentativas.</li>
+        </ol>
+        <div class="legenda">
+          <p><span class="exato" aria-hidden="true">●</span> <strong>No lugar:</strong> símbolo e posição corretos.</p>
+          <p><span class="fora" aria-hidden="true">◌</span> <strong>Fora do lugar:</strong> símbolo correto em outra posição.</p>
+        </div>
+        <p class="nota">O placar mostra apenas quantos acertos de cada tipo você fez.</p>
+      </section>
+
+      <section class="jogo" aria-labelledby="titulo-jogo">
+        <div class="topo-jogo">
+          <h2 id="titulo-jogo">Tabuleiro</h2>
+          <button id="reiniciar" class="secundario" type="button">Nova partida</button>
+        </div>
+        <p id="progresso" class="progresso">Tentativas: 0 de 6</p>
+        <ol id="tabuleiro" class="tabuleiro" aria-label="Histórico de tentativas"></ol>
+        <div id="paleta" class="paleta" role="group" aria-label="Escolher símbolo"></div>
+        <div class="acoes">
+          <button id="apagar" class="secundario" type="button" disabled>Apagar último</button>
+          <button id="enviar" class="principal" type="button" disabled>Enviar tentativa</button>
+        </div>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <p id="resultado" class="resultado" role="status" aria-atomic="true" hidden></p>
+        <noscript><p>Ative o JavaScript para jogar.</p></noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
