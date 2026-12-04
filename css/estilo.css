@@ -1,0 +1,139 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #faf7ff;
+  background: #141225;
+  --texto-suave: #c6bfdc;
+  --borda: #514967;
+  --cor-exato: #85f0c8;
+  --cor-fora: #ffd792;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 18% 0%, #322257, transparent 58%),
+              radial-gradient(ellipse at 100% 100%, #222044, transparent 45%);
+}
+
+.pagina {
+  max-width: 68rem;
+  margin: auto;
+  padding: clamp(1rem, 5vw, 3.5rem);
+}
+
+.cabecalho { margin-bottom: 2rem; }
+.cabecalho h1 {
+  margin: 0;
+  font-size: clamp(2.65rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.cabecalho span { color: #c8abff; }
+.cabecalho p { margin: .8rem 0 0; color: var(--texto-suave); }
+
+.painel {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 1.8fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.regras, .jogo {
+  border: 1px solid var(--borda);
+  border-radius: 1.25rem;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  background: #211d35;
+  box-shadow: 0 1rem 2.5rem #100d1f55;
+}
+
+h2 { margin: 0; font-size: 1.2rem; }
+.regras ol { padding-left: 1.35rem; color: var(--texto-suave); line-height: 1.55; }
+.regras li + li { margin-top: .65rem; }
+.regras li::marker { color: #ccaaff; font-weight: 700; }
+.legenda { border-top: 1px solid var(--borda); font-size: .9rem; line-height: 1.4; }
+.nota { margin-bottom: 0; color: var(--texto-suave); font-size: .84rem; line-height: 1.5; }
+
+.topo-jogo, .acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.progresso {
+  color: var(--texto-suave);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  margin: .6rem 0;
+}
+
+.tabuleiro { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
+.linha {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+  padding: .28rem .4rem;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+}
+
+.linha.atual { border-color: #b69bee; background: #33274f; }
+.linha.rodada { background: #29243e; }
+.numero { color: var(--texto-suave); text-align: center; font-size: .8rem; }
+.casas, .paleta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+.casa {
+  display: grid;
+  min-height: 2.25rem;
+  place-items: center;
+  background: #171429;
+  border: 1px solid var(--borda);
+  border-radius: .38rem;
+  font-size: 1.25rem;
+}
+
+.sinal-circulo { color: #8be5d6; }
+.sinal-triangulo { color: #ffbf9b; }
+.sinal-quadrado { color: #b8a6ff; }
+.sinal-losango { color: #ffadd6; }
+.pistas { display: flex; gap: .4rem; min-width: 3.5rem; justify-content: center; font-size: .8rem; }
+.exato { color: var(--cor-exato); }
+.fora { color: var(--cor-fora); }
+.paleta { margin: .85rem 0 .65rem; }
+
+button {
+  min-height: 2.65rem;
+  border: 1px solid var(--borda);
+  border-radius: .55rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover { filter: brightness(1.18); }
+button:focus-visible { outline: 2px solid #faf7ff; outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+.paleta button { background: #30274a; font-size: 1.4rem; }
+.secundario { background: #2b2541; color: #f6edff; padding: .45rem .7rem; font-size: .83rem; }
+.principal { background: #cfb5ff; color: #211630; padding: .45rem .75rem; font-size: .85rem; }
+.status { min-height: 1.35rem; margin: .7rem 0 0; font-size: .85rem; color: var(--texto-suave); }
+.status:empty { display: none; }
+.resultado {
+  margin: .75rem 0 0;
+  border: 1px solid currentColor;
+  border-radius: .6rem;
+  padding: .65rem;
+  line-height: 1.45;
+}
+
+.resultado.vitoria { color: var(--cor-exato); background: #16342f; }
+.resultado.derrota { color: var(--cor-fora); background: #382a31; }
+
+@media (max-width: 44rem) {
+  .painel { grid-template-columns: 1fr; }
+  .cabecalho { margin-bottom: 1.15rem; }
+}
